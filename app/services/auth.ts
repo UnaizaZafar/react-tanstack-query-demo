@@ -23,8 +23,9 @@ export interface ApiResponse<T> {
 
 export interface AuthResponse {
   user: User;
-  accessToken: string;
-  refreshToken: string;
+  token: string;
+  accessToken?: string;
+  refreshToken?: string;
 }
 
 const AUTH = {
