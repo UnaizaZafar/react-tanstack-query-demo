@@ -6,14 +6,14 @@ export interface LoginPayload {
   password: string;
 }
 export interface User {
-  id: number;
+  id: string | number; // API may return string or number
   email: string;
   name?: string;
   phone?: string;
   role: string;
-  isVerified: boolean;
-  createdAt: string;
-  updatedAt: string;
+  isVerified?: boolean; // Optional, may not be in all responses
+  createdAt?: string; // Optional, may not be in all responses
+  updatedAt?: string; // Optional, may not be in all responses
 }
 export interface ApiResponse<T> {
   success: boolean;
@@ -23,8 +23,9 @@ export interface ApiResponse<T> {
 
 export interface AuthResponse {
   user: User;
-  accessToken: string;
-  refreshToken: string;
+  token: string; // API returns 'token' not 'accessToken'
+  accessToken?: string; // Optional for backward compatibility
+  refreshToken?: string; // Optional, may not be present in all responses
 }
 
 const AUTH = {
