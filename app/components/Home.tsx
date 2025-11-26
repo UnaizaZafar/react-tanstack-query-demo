@@ -1,5 +1,6 @@
 "use client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import ReduxProviders from "../redux/ReduxProviders";
 
 export default function Home({
   children,
@@ -9,6 +10,8 @@ export default function Home({
   const queryClient = new QueryClient();
 
   return (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    <ReduxProviders>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    </ReduxProviders>
   );
 }
