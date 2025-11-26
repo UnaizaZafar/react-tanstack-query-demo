@@ -46,9 +46,9 @@ export default function Login() {
         localStorage.setItem("refreshToken", refreshToken);
       }
       localStorage.setItem("user", JSON.stringify(user));
-      alert("Logged in successfully!");
+      // alert("Logged in successfully!");
 
-      router.push("/dashboard");
+      router.replace("/dashboard");
     },
     onError: (error) => {
       console.log("Login error", error);
@@ -63,10 +63,12 @@ export default function Login() {
     mutation.mutate(form);
   };
   return (
-    <div className="bg-linear-to-bl to-sky-900/50 from-fuchsia-800/50 w-full h-screen flex items-center justify-center">
+    <div
+      className="bg-linear-to-br from-blue-50 to-indigo-100 w-full h-screen flex items-center justify-center"
+    >
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col items-center gap-6 w-2/5 bg-white rounded-2xl p-6"
+        className="flex flex-col items-center gap-6 max-w-100 w-full bg-white rounded-2xl p-6"
       >
         <h1 className="text-3xl font-semibold">Login</h1>
         <div className="flex flex-col gap-1 w-full">

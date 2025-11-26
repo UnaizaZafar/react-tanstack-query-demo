@@ -20,6 +20,8 @@ export default function DashboardPage() {
     },
     staleTime: Infinity,
   });
+  console.log("authData", authData);
+
   const { data: loginCreds, isLoading: isLoadingCreds } = useQuery<LoginCreds>({
     queryKey: ["loginCreds"],
     queryFn: async () => {
@@ -57,22 +59,51 @@ export default function DashboardPage() {
     deleteCookie("authData");
     deleteCookie("loginCreds");
     // Redirect to login
-    router.push("/login");
+    router.replace("/login");
   };
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-4">Dashboard</h1>
-      <p>
-        Welcome, <strong>{user.name || user.email}</strong>!
-      </p>
-      <p>Email: {user.email}</p>
-      <p>Verified: {user.isVerified ? "Yes" : "No"}</p>
-      <button
-        onClick={handleLogout}
-        className="border rounded-xl cursor-pointer px-2 py-1"
-      >
-        Logout
-      </button>
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center justify-between py-4 px-6 bg-black">
+        <h1 className="text-2xl font-bold text-white">Dashboard</h1>
+        <button
+          onClick={handleLogout}
+          className="rounded-lg cursor-pointer px-4 py-1 bg-red-800 text-white"
+        >
+          Logout
+        </button>
+      </div>
+      <div className="p-12 flex flex-col gap-4">
+        <p className="text-xl font-medium ">
+          Welcome,{" "}
+          <span className="font-bold text-2xl">{user.name || user.email}</span>!
+        </p>
+        <div className="flex items-center justify-between py-3 border-b border-gray-100">
+          <span className="text-gray-600 font-medium">Role</span>
+          <span className="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm font-semibold">
+            {user.role}
+          </span>
+        </div>
+        <div className="flex items-center justify-between py-3 border-b border-gray-100">
+          <span className="text-gray-600 font-medium">Email</span>
+          <span className="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm font-semibold">
+            {user.email}
+          </span>
+        </div>
+        <div className="flex items-center justify-between py-3 border-b border-gray-100">
+          <span className="text-gray-600 font-medium">Verified</span>
+          <span
+            className={`px-3 py-1 rounded-full text-sm font-semibold ${
+              user.isVerified
+                ? "bg-green-100 text-green-800"
+                : "bg-red-100 text-red-800"
+            }`}
+          >
+            {user.isVerified ? "✓ Verified" : "✗ Not Verified"}
+          </span>
+        </div>
+        {/* <p>Email: {user.email}</p>
+        <p>Verified: {user.isVerified ? "Yes" : "No"}</p> */}
+      </div>
     </div>
   );
 }

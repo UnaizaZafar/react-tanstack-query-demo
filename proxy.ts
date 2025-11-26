@@ -9,6 +9,13 @@ export function proxy(req: NextRequest) {
   );
   const publicRoute = ["/login"];
   const isPublicRoute = publicRoute.some((route) => pathname.startsWith(route));
+  const res = NextResponse.next();
+
+  // Add no-cache headers (prevents back-button access)
+  res.headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+  res.headers.set("Pragma", "no-cache");
+  res.headers.set("Expires", "0");
+
   // If user is logged in and tries to access login page, redirect to dashboard
   if (token && isPublicRoute) {
     return NextResponse.redirect(new URL("/dashboard", req.url));
@@ -17,7 +24,7 @@ export function proxy(req: NextRequest) {
   if (!token && isProtectedRoute) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
-  return NextResponse.next();
+  return res;
 }
 export const config = {
   matcher: [
